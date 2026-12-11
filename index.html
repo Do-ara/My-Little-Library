@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Little Library</title>
+
+<style>
+:root {
+  --green: #8DAA91;
+  --yellow: #F3D98B;
+  --coral: #E99B91;
+  --blue: #A8C9DD;
+  --white: #FFFFFF;
+  --background: #FAFBFB;
+  --text: #303B39;
+  --muted: #687773;
+  --border: #E7EBE9;
+  --darkgreen: #365E42;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--darkgreen);
+  outline-offset: 2px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* HEADER */
+
+header {
+  background: white;
+  text-align: center;
+  padding: 35px 16px 25px;
+  border-bottom: 1px solid var(--border);
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.logo {
+  font-size: clamp(28px, 6vw, 44px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin: 8px 0;
+}
+
+.flower {
+  color: var(--coral);
+}
+
+.subtitle {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.color-dots {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.green { background: var(--green); }
+.yellow { background: var(--yellow); }
+.coral { background: var(--coral); }
+.blue { background: var(--blue); }
+
+/* NAVIGATION */
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px;
+  background: white;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+}
+
+nav button {
+  background: transparent;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 15px;
+  color: #596763;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+nav button.active {
+  background: #E7F0E8;
+  color: var(--darkgreen);
+  font-weight: 700;
+}
+
+/* LAYOUT */
+
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 0 20px;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+h2 {
+  font-size: 25px;
+  margin: 0 0 5px;
+}
+
+h3 {
+  margin-top: 0;
+}
+
+.description {
+  color: var(--muted);
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.stat {
+  border-top: 4px solid var(--green);
+}
+
+.stat.coral-border {
+  border-top-color: var(--coral);
+}
+
+.stat.blue-border {
+  border-top-color: var(--blue);
+}
+
+.stat-number {
+  font-size: 34px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 15px 0;
+}
+
+/* BUTTONS */
+
+.btn {
+  background: var(--darkgreen);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 17px;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: #294C35;
+}
+
+.btn-secondary {
+  background: #EDF1EE;
+  color: var(--text);
+}
+
+.btn-danger {
+  background: #F9E5E2;
+  color: #854C48;
+}
+
+.small {
+  padding: 7px 11px;
+  font-size: 12px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+/* FORMS */
+
+label {
+  display: block;
+  margin: 15px 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input, select, textarea {
+  width: 100%;
+  border: 1px solid #DCE5DE;
+  border-radius: 9px;
+  padding: 12px;
+  background: white;
+  color: var(--text);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+}
+
+/* BOOK COVER UPLOAD */
+
+#bookCover {
+  border: 2px dashed var(--green);
+  background: #FAFCFA;
+}
+
+#coverPreview {
+  width: 130px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-top: 15px;
+}
+
+/* BOOKS */
+
+.book-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fill, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.book-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 15px;
+  overflow-wrap: anywhere;
+}
+
+.book-cover {
+  height: 190px;
+  border-radius: 5px 10px 10px 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  margin-bottom: 15px;
+  background: #DCE9DF;
+  border-left: 5px solid var(--green);
+  color: #355643;
+  font-weight: 700;
+}
+
+.book-card:nth-child(4n+2) .book-cover {
+  background: #FFF1CF;
+  border-left-color: var(--yellow);
+}
+
+.book-card:nth-child(4n+3) .book-cover {
+  background: #F9E5E2;
+  border-left-color: var(--coral);
+}
+
+.book-card:nth-child(4n+4) .book-cover {
+  background: #E6F1F8;
+  border-left-color: var(--blue);
+}
+
+.book-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.book-title {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.tag {
+  display: inline-block;
+  background: #EEF5F0;
+  color: var(--darkgreen);
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-top: 8px;
+}
+
+/* JOURNAL */
+
+.journal-item {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--yellow);
+  border-radius: 10px;
+  padding: 17px;
+  margin-bottom: 12px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+.quote {
+  background: #FFF9E8;
+  border-radius: 8px;
+  padding: 13px;
+  margin-top: 12px;
+  white-space: pre-wrap;
+}
+
+.stars {
+  color: #B18C48;
+}
+
+/* CALENDAR */
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.calendar-header h3 {
+  margin: 0;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.weekday {
+  text-align: center;
+  font-weight: 700;
+  padding: 8px;
+}
+
+.day {
+  min-height: 65px;
+  border: none;
+  border-radius: 8px;
+  background: #F3F5F4;
+  color: var(--text);
+}
+
+.day.has-record {
+  background: var(--yellow);
+  font-weight: 700;
+}
+
+.day.today {
+  outline: 2px solid var(--darkgreen);
+  outline-offset: -2px;
+}
+
+/* STATISTICS */
+
+.progress {
+  height: 15px;
+  background: #EDF0EF;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 15px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: var(--yellow);
+  width: 0%;
+}
+
+.chart-row {
+  margin-bottom: 18px;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.chart-track {
+  height: 12px;
+  background: #EDF0EF;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 7px;
+}
+
+.chart-fill {
+  height: 100%;
+  background: var(--green);
+}
+
+.chart-row:nth-child(4n+2) .chart-fill {
+  background: var(--coral);
+}
+
+.chart-row:nth-child(4n+3) .chart-fill {
+  background: var(--blue);
+}
+
+.chart-row:nth-child(4n+4) .chart-fill {
+  background: var(--yellow);
+}
+
+footer {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  .card {
+    padding: 18px;
+  }
+
+  .book-grid {
+    grid-template-columns: repeat(2, minmax(0,1fr));
+  }
+
+  .day {
+    min-height: 43px;
+    font-size: 12px;
+  }
+
+  nav {
+    justify-content: flex-start;
+  }
+}
+
+@media(max-width:380px) {
+  .book-grid {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="eyebrow">A LITTLE SPACE FOR BOOKS</div>
+
+  <div class="logo">
+    My Little Library
+    <span class="flower">✿</span>
+  </div>
+
+  <div class="subtitle">
+    a cozy place for my books ♡
+  </div>
+
+  <div class="color-dots" aria-hidden="true">
+    <span class="dot green"></span>
+    <span class="dot yellow"></span>
+    <span class="dot coral"></span>
+    <span class="dot blue"></span>
+  </div>
+</header>
+
+<nav aria-label="메인 메뉴">
+  <button class="active" data-page="home">Home</button>
+  <button data-page="books">My Books</button>
+  <button data-page="journal">Journal</button>
+  <button data-page="calendar">Calendar</button>
+  <button data-page="stats">Statistics</button>
+</nav>
+
+<main class="container">
+
+<!-- HOME -->
+
+<section id="home" class="page active">
+  <h2>My Reading Space <span style="color:#F3D98B">✳</span></h2>
+  <p class="description">
+    나만의 책과 기록을 차곡차곡 모아두는 공간
+  </p>
+
+  <div class="grid">
+    <div class="card stat">
+      <div>전체 도서</div>
+      <div class="stat-number" id="totalBooks">0</div>
+      <div class="muted">books</div>
+    </div>
+
+    <div class="card stat coral-border">
+      <div>완독한 책</div>
+      <div class="stat-number" id="completedBooks">0</div>
+      <div class="muted">finished</div>
+    </div>
+
+    <div class="card stat blue-border">
+      <div>읽는 중</div>
+      <div class="stat-number" id="readingBooks">0</div>
+      <div class="muted">reading</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Currently Reading <span style="color:#A8C9DD">✦</span></h3>
+    <div id="currentBooks"></div>
+  </div>
+
+  <div class="card">
+    <h3>Little Notes <span style="color:#E99B91">✿</span></h3>
+    <div id="recentJournal"></div>
+
+    <button
+      class="btn"
+      type="button"
+      data-go="journal">
+      + 기록 작성하기
+    </button>
+  </div>
+</section>
+
+<!-- BOOKS -->
+
+<section id="books" class="page">
+  <h2>My Books <span class="flower">✿</span></h2>
+  <p class="description">
+    서로 다른 색의 책들이 모여 나만의 책장을 만들어요.
+  </p>
+
+  <div class="card">
+    <h3 id="bookFormTitle">Add a Book ✦</h3>
+
+    <form id="bookForm">
+      <input type="hidden" id="editBookId">
+
+      <label for="bookTitle">책 제목 *</label>
+      <input id="bookTitle" maxlength="150" required>
+
+      <label for="bookAuthor">저자</label>
+      <input id="bookAuthor" maxlength="100">
+
+      <label for="bookCover">책 표지 이미지</label>
+      <input
+        type="file"
+        id="bookCover"
+        accept="image/jpeg,image/png,image/webp">
+
+      <p class="muted">
+        JPG, PNG, WEBP 형식의 5MB 이하 이미지
+      </p>
+
+      <div id="coverPreviewContainer" hidden>
+        <img id="coverPreview" alt="책 표지 미리보기">
+      </div>
+
+      <button
+        class="btn btn-secondary small"
+        type="button"
+        id="removeCover">
+        표지 제거
+      </button>
+
+      <div class="form-row">
+        <div>
+          <label for="bookGenre">장르</label>
+          <select id="bookGenre">
+            <option>소설</option>
+            <option>에세이</option>
+            <option>인문</option>
+            <option>자기계발</option>
+            <option>경제·경영</option>
+            <option>과학</option>
+            <option>기타</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="bookStatus">독서 상태</label>
+          <select id="bookStatus">
+            <option>읽고 싶은 책</option>
+            <option>읽는 중</option>
+            <option>완독</option>
+            <option>중단</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" type="submit">저장하기</button>
+        <button
+          class="btn btn-secondary"
+          type="button"
+          id="cancelBookEdit"
+          hidden>
+          취소
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>My Bookshelf</h3>
+
+    <label for="bookFilter">독서 상태별 보기</label>
+    <select id="bookFilter">
+      <option>전체</option>
+      <option>읽고 싶은 책</option>
+      <option>읽는 중</option>
+      <option>완독</option>
+      <option>중단</option>
+    </select>
+
+    <br><br>
+    <div id="bookList" class="book-grid"></div>
+  </div>
+</section>
+
+<!-- JOURNAL -->
+
+<section id="journal" class="page">
+  <h2>Reading Journal <span class="flower">✿</span></h2>
+  <p class="description">
+    책 속의 문장과 나의 생각을 남기는 공간
+  </p>
+
+  <div class="card" style="border-top:4px solid #F3D98B">
+    <h3 id="journalFormTitle">Today's Little Note</h3>
+
+    <form id="journalForm">
+      <input type="hidden" id="editJournalId">
+
+      <label for="journalBook">기록할 책 *</label>
+      <select id="journalBook" required></select>
+
+      <div class="form-row">
+        <div>
+          <label for="journalDate">독서 날짜</label>
+          <input type="date" id="journalDate" required>
+        </div>
+
+        <div>
+          <label for="journalPages">읽은 페이지 수</label>
+          <input
+            type="number"
+            id="journalPages"
+            min="0"
+            max="100000"
+            value="0"
+            required>
+        </div>
+      </div>
+
+      <label for="journalRating">나의 별점</label>
+      <select id="journalRating">
+        <option value="5">★★★★★ 5점</option>
+        <option value="4">★★★★ 4점</option>
+        <option value="3">★★★ 3점</option>
+        <option value="2">★★ 2점</option>
+        <option value="1">★ 1점</option>
+      </select>
+
+      <label for="journalQuote">인상 깊은 문장</label>
+      <textarea id="journalQuote" maxlength="2000"></textarea>
+
+      <label for="journalThought">나의 감상</label>
+      <textarea id="journalThought" maxlength="5000"></textarea>
+
+      <div class="actions">
+        <button class="btn" type="submit">기록 저장하기</button>
+        <button
+          class="btn btn-secondary"
+          type="button"
+          id="cancelJournalEdit"
+          hidden>
+          취소
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3>My Reading Notes</h3>
+    <div id="journalList"></div>
+  </div>
+</section>
+
+<!-- CALENDAR -->
+
+<section id="calendar" class="page">
+  <h2>Reading Calendar <span style="color:#F3D98B">✳</span></h2>
+  <p class="description">
+    날짜별 독서 기록을 작은 색으로 표시해요.
+  </p>
+
+  <div class="card">
+    <div class="calendar-header">
+      <button class="btn btn-secondary" id="prevMonth" type="button">❮</button>
+      <h3 id="calendarTitle"></h3>
+      <button class="btn btn-secondary" id="nextMonth" type="button">❯</button>
+    </div>
+
+    <div class="calendar-grid" id="calendarGrid"></div>
+
+    <p class="muted">
+      노란색 날짜는 독서 기록이 있는 날이에요.
+    </p>
+  </div>
+
+  <div class="card">
+    <h3>Selected Day</h3>
+    <div id="calendarRecords"></div>
+  </div>
+</section>
+
+<!-- STATISTICS -->
+
+<section id="stats" class="page">
+  <h2>Reading Statistics <span style="color:#A8C9DD">✦</span></h2>
+  <p class="description">
+    한 권씩 쌓여가는 나의 독서 기록
+  </p>
+
+  <div class="card">
+    <h3>Reading Goal</h3>
+
+    <label for="readingGoal">연간 완독 목표</label>
+
+    <div class="form-row">
+      <input
+        type="number"
+        id="readingGoal"
+        min="1"
+        max="10000"
+        value="12">
+
+      <button class="btn" id="saveGoal" type="button">
+        목표 설정
+      </button>
+    </div>
+
+    <p id="goalText"></p>
+
+    <div class="progress">
+      <div class="progress-bar" id="goalProgress"></div>
+    </div>
+
+    <p class="muted">
+      현재 완독 상태인 책을 기준으로 계산합니다.
+    </p>
+  </div>
+
+  <div class="grid">
+    <div class="card stat">
+      <div>완독 도서</div>
+      <div class="stat-number" id="statCompleted">0</div>
+    </div>
+
+    <div class="card stat coral-border">
+      <div>누적 독서 페이지</div>
+      <div class="stat-number" id="statPages">0</div>
+    </div>
+
+    <div class="card stat blue-border">
+      <div>독서 기록</div>
+      <div class="stat-number" id="statRecords">0</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Favorite Genres</h3>
+    <div id="genreChart"></div>
+  </div>
+
+  <div class="card">
+    <h3>Monthly Reading</h3>
+    <div id="monthlyChart"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  ✿ My Little Library<br>
+  a cozy place for my books ♡
+</footer>
+
+<script>
+"use strict";
+
+/* STORAGE */
+
+const BOOKS_KEY = "mll_books_v1";
+const JOURNAL_KEY = "mll_journals_v1";
+const GOAL_KEY = "mll_goal_v1";
+
+const $ = id => document.getElementById(id);
+
+function loadArray(key) {
+  try {
+    const data = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+let books = loadArray(BOOKS_KEY);
+let journals = loadArray(JOURNAL_KEY);
+let goal = Number(localStorage.getItem(GOAL_KEY));
+
+if (!Number.isInteger(goal) || goal < 1 || goal > 10000) {
+  goal = 12;
+}
+
+let calendarDate = new Date();
+let selectedCalendarDate = null;
+let currentCover = "";
+let coverProcessing = false;
+let coverRequestId = 0;
+
+function persist(nextBooks = books, nextJournals = journals,
+                 nextGoal = goal) {
+  try {
+    // 변경 전 데이터를 확보하여 저장 실패 시 복원합니다.
+    const previous = [
+      localStorage.getItem(BOOKS_KEY),
+      localStorage.getItem(JOURNAL_KEY),
+      localStorage.getItem(GOAL_KEY)
+    ];
+
+    try {
+      localStorage.setItem(BOOKS_KEY, JSON.stringify(nextBooks));
+      localStorage.setItem(JOURNAL_KEY, JSON.stringify(nextJournals));
+      localStorage.setItem(GOAL_KEY, String(nextGoal));
+    } catch (error) {
+      const keys = [BOOKS_KEY, JOURNAL_KEY, GOAL_KEY];
+
+      keys.forEach((key, index) => {
+        try {
+          if (previous[index] === null) {
+            localStorage.removeItem(key);
+          } else {
+            localStorage.setItem(key, previous[index]);
+          }
+        } catch {}
+      });
+
+      throw error;
+    }
+
+    books = nextBooks;
+    journals = nextJournals;
+    goal = nextGoal;
+    return true;
+
+  } catch {
+    alert(
+      "데이터를 저장하지 못했습니다.\n" +
+      "브라우저 저장 공간을 확인해 주세요."
+    );
+    return false;
+  }
+}
+
+function createId() {
+  return window.crypto?.randomUUID?.() ||
+    Date.now().toString(36) +
+    Math.random().toString(36).slice(2);
+}
+
+function localDate(date = new Date()) {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, "0"),
+    String(date.getDate()).padStart(2, "0")
+  ].join("-");
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(
+    /[&<>"']/g,
+    char => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    })[char]
+  );
+}
+
+function findBook(id) {
+  return books.find(book => book.id === id);
+}
+
+function bookName(id) {
+  return findBook(id)?.title || "삭제된 도서";
+}
+
+function emptyMessage(text) {
+  return `<p class="empty">${escapeHTML(text)}</p>`;
+}
+
+function validPages(value) {
+  return Number.isInteger(value) &&
+    value >= 0 && value <= 100000;
+}
+
+/* NAVIGATION */
+
+document.querySelectorAll("nav button").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
+});
+
+document.querySelectorAll("[data-go]").forEach(button => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.go);
+  });
+});
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.toggle("active", section.id === page);
+  });
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.page === page
+    );
+  });
+
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* COVER IMAGE */
+
+function updateCoverPreview() {
+  const container = $("coverPreviewContainer");
+  const preview = $("coverPreview");
+
+  if (currentCover) {
+    preview.src = currentCover;
+    container.hidden = false;
+  } else {
+    preview.removeAttribute("src");
+    container.hidden = true;
+  }
+}
+
+function resizeCover(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+
+    reader.onerror = reject;
+
+    reader.onload = event => {
+      const image = new Image();
+
+      image.onerror = reject;
+
+      image.onload = () => {
+        const ratio = Math.min(
+          400 / image.width,
+          600 / image.height,
+          1
+        );
+
+        const canvas = document.createElement("canvas");
+
+        canvas.width = Math.max(
+          1, Math.round(image.width * ratio)
+        );
+
+        canvas.height = Math.max(
+          1, Math.round(image.height * ratio)
+        );
+
+        const context = canvas.getContext("2d");
+
+        if (!context) {
+          reject(new Error("이미지 처리 실패"));
+          return;
+        }
+
+        context.fillStyle = "#FFFFFF";
+        context.fillRect(0, 0, canvas.width, canvas.height);
+        context.drawImage(
+          image, 0, 0, canvas.width, canvas.height
+        );
+
+        resolve(canvas.toDataURL("image/jpeg", 0.75));
+      };
+
+      image.src = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+$("bookCover").addEventListener("change", async event => {
+  const file = event.target.files[0];
+  if (!file) return;
+
+  const allowed = [
+    "image/jpeg",
+    "image/png",
+    "image/webp"
+  ];
+
+  if (!allowed.includes(file.type)) {
+    alert("JPG, PNG, WEBP 이미지만 등록할 수 있어요.");
+    event.target.value = "";
+    return;
+  }
+
+  if (file.size > 5 * 1024 * 1024) {
+    alert("5MB 이하의 이미지를 선택해 주세요.");
+    event.target.value = "";
+    return;
+  }
+
+  const requestId = ++coverRequestId;
+  coverProcessing = true;
+
+  try {
+    const result = await resizeCover(file);
+
+    if (requestId === coverRequestId) {
+      currentCover = result;
+      updateCoverPreview();
+    }
+  } catch {
+    if (requestId === coverRequestId) {
+      alert("이미지를 처리하지 못했습니다.");
+    }
+  } finally {
+    if (requestId === coverRequestId) {
+      coverProcessing = false;
+    }
+    event.target.value = "";
+  }
+});
+
+$("removeCover").addEventListener("click", () => {
+  coverRequestId++;
+  coverProcessing = false;
+  currentCover = "";
+  $("bookCover").value = "";
+  updateCoverPreview();
+});
+
+/* BOOK MANAGEMENT */
+
+$("bookForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  if (coverProcessing) {
+    alert("이미지 처리가 끝난 뒤 저장해 주세요.");
+    return;
+  }
+
+  const title = $("bookTitle").value.trim();
+  const author = $("bookAuthor").value.trim();
+  const genre = $("bookGenre").value;
+  const status = $("bookStatus").value;
+  const editId = $("editBookId").value;
+
+  if (!title) {
+    alert("책 제목을 입력해 주세요.");
+    return;
+  }
+
+  let nextBooks;
+
+  if (editId) {
+    if (!findBook(editId)) return;
+
+    nextBooks = books.map(book =>
+      book.id === editId
+        ? {
+            ...book,
+            title, author, genre, status,
+            cover: currentCover
+          }
+        : book
+    );
+  } else {
+    nextBooks = [
+      ...books,
+      {
+        id: createId(),
+        title, author, genre, status,
+        cover: currentCover,
+        createdAt: localDate()
+      }
+    ];
+  }
+
+  if (!persist(nextBooks)) return;
+
+  resetBookForm();
+  renderAll();
+});
+
+function resetBookForm() {
+  coverRequestId++;
+  coverProcessing = false;
+  $("bookForm").reset();
+  $("editBookId").value = "";
+  $("bookFormTitle").textContent = "Add a Book ✦";
+  $("cancelBookEdit").hidden = true;
+  currentCover = "";
+  updateCoverPreview();
+}
+
+$("cancelBookEdit").addEventListener("click", resetBookForm);
+
+function editBook(id) {
+  const book = findBook(id);
+  if (!book) return;
+
+  showPage("books");
+
+  $("editBookId").value = book.id;
+  $("bookTitle").value = book.title;
+  $("bookAuthor").value = book.author;
+  $("bookGenre").value = book.genre;
+  $("bookStatus").value = book.status;
+
+  currentCover = book.cover || "";
+  updateCoverPreview();
+
+  $("bookFormTitle").textContent = "Edit a Book ✦";
+  $("cancelBookEdit").hidden = false;
+  $("bookTitle").focus();
+}
+
+function deleteBook(id) {
+  const book = findBook(id);
+  if (!book) return;
+
+  if (!confirm(
+    `"${book.title}"을(를) 삭제할까요?\n` +
+    "연결된 독서 기록도 삭제됩니다."
+  )) return;
+
+  const nextBooks = books.filter(book => book.id !== id);
+  const nextJournals = journals.filter(
+    journal => journal.bookId !== id
+  );
+
+  if (!persist(nextBooks, nextJournals)) return;
+
+  resetBookForm();
+  resetJournalForm();
+  renderAll();
+}
+
+function changeBookStatus(id, status) {
+  const allowed = [
+    "읽고 싶은 책", "읽는 중", "완독", "중단"
+  ];
+
+  if (!allowed.includes(status)) return;
+
+  const nextBooks = books.map(book =>
+    book.id === id ? { ...book, status } : book
+  );
+
+  persist(nextBooks);
+  renderAll();
+}
+
+$("bookFilter").addEventListener("change", renderBooks);
+
+function coverHTML(book) {
+  if (
+    typeof book.cover === "string" &&
+    /^data:image\/(jpeg|png|webp);base64,/.test(book.cover)
+  ) {
+    return `
+      <div class="book-cover">
+        <img
+          src="${escapeHTML(book.cover)}"
+          alt="${escapeHTML(book.title)} 책 표지"
+          loading="lazy">
+      </div>
+    `;
+  }
+
+  return `
+    <div class="book-cover">
+      ${escapeHTML(book.title)}
+    </div>
+  `;
+}
+
+function renderBooks() {
+  const filter = $("bookFilter").value;
+
+  const filtered = books.filter(book =>
+    filter === "전체" || book.status === filter
+  );
+
+  $("bookList").innerHTML = filtered.length
+    ? filtered.map(book => `
+        <article class="book-card">
+          ${coverHTML(book)}
+
+          <div class="book-title">
+            ${escapeHTML(book.title)}
+          </div>
+
+          <div class="muted">
+            ${escapeHTML(book.author || "저자 미입력")}
+          </div>
+
+          <div class="tag">
+            ${escapeHTML(book.genre)}
+          </div>
+
+          <label>독서 상태</label>
+
+          <select
+            aria-label="${escapeHTML(book.title)} 독서 상태"
+            data-action="status"
+            data-id="${escapeHTML(book.id)}">
+
+            ${[
+              "읽고 싶은 책", "읽는 중", "완독", "중단"
+            ].map(status => `
+              <option
+                value="${status}"
+                ${book.status === status ? "selected" : ""}>
+                ${status}
+              </option>
+            `).join("")}
+          </select>
+
+          <div class="actions">
+            <button
+              class="btn small"
+              data-action="edit-book"
+              data-id="${escapeHTML(book.id)}">
+              수정
+            </button>
+
+            <button
+              class="btn btn-danger small"
+              data-action="delete-book"
+              data-id="${escapeHTML(book.id)}">
+              삭제
+            </button>
+          </div>
+        </article>
+      `).join("")
+    : emptyMessage("등록된 책이 없어요.");
+}
+
+/* JOURNAL */
+
+$("journalDate").value = localDate();
+
+function updateJournalBookOptions() {
+  const select = $("journalBook");
+  const previous = select.value;
+
+  select.innerHTML = books.length
+    ? books.map(book => `
+        <option value="${escapeHTML(book.id)}">
+          ${escapeHTML(book.title)}
+        </option>
+      `).join("")
+    : `<option value="">책을 먼저 등록해 주세요</option>`;
+
+  if (books.some(book => book.id === previous)) {
+    select.value = previous;
+  }
+}
+
+$("journalForm").addEventListener("submit", event => {
+  event.preventDefault();
+
+  const bookId = $("journalBook").value;
+  const date = $("journalDate").value;
+  const pages = Number($("journalPages").value);
+  const rating = Number($("journalRating").value);
+  const quote = $("journalQuote").value.trim();
+  const thought = $("journalThought").value.trim();
+  const editId = $("editJournalId").value;
+
+  if (!findBook(bookId)) {
+    alert("먼저 책을 등록해 주세요.");
+    return;
+  }
+
+  if (!date || !validPages(pages)) {
+    alert("날짜와 페이지 수를 확인해 주세요.");
+    return;
+  }
+
+  if (!Number.isInteger(rating) || rating < 1 || rating > 5) {
+    alert("별점을 확인해 주세요.");
+    return;
+  }
+
+  let nextJournals;
+
+  if (editId) {
+    nextJournals = journals.map(journal =>
+      journal.id === editId
+        ? {
+            ...journal,
+            bookId, date, pages, rating, quote, thought
+          }
+        : journal
+    );
+  } else {
+    nextJournals = [
+      ...journals,
+      {
+        id: createId(),
+        bookId, date, pages, rating, quote, thought
+      }
+    ];
+  }
+
+  if (!persist(books, nextJournals)) return;
+
+  resetJournalForm();
+  renderAll();
+});
+
+function resetJournalForm() {
+  $("journalForm").reset();
+  $("editJournalId").value = "";
+  $("journalDate").value = localDate();
+  $("journalPages").value = 0;
+  $("journalFormTitle").textContent = "Today's Little Note";
+  $("cancelJournalEdit").hidden = true;
+}
+
+$("cancelJournalEdit").addEventListener(
+  "click", resetJournalForm
+);
+
+function editJournal(id) {
+  const journal = journals.find(item => item.id === id);
+  if (!journal) return;
+
+  showPage("journal");
+
+  $("editJournalId").value = journal.id;
+  $("journalBook").value = journal.bookId;
+  $("journalDate").value = journal.date;
+  $("journalPages").value = journal.pages;
+  $("journalRating").value = journal.rating;
+  $("journalQuote").value = journal.quote;
+  $("journalThought").value = journal.thought;
+
+  $("journalFormTitle").textContent = "Edit Reading Note";
+  $("cancelJournalEdit").hidden = false;
+  $("journalBook").focus();
+}
+
+function deleteJournal(id) {
+  if (!confirm("이 독서 기록을 삭제할까요?")) return;
+
+  const nextJournals = journals.filter(
+    journal => journal.id !== id
+  );
+
+  if (!persist(books, nextJournals)) return;
+
+  resetJournalForm();
+  renderAll();
+}
+
+function journalHTML(journal) {
+  const rating = Math.max(
+    0, Math.min(5, Number(journal.rating) || 0)
+  );
+
+  return `
+    <article class="journal-item">
+      <strong>${escapeHTML(bookName(journal.bookId))}</strong>
+
+      <div class="muted">
+        ${escapeHTML(journal.date)}
+        · ${Number(journal.pages) || 0}페이지
+      </div>
+
+      <div class="stars">${"★".repeat(rating)}</div>
+
+      ${journal.quote ? `
+        <div class="quote">
+          “${escapeHTML(journal.quote)}”
+        </div>
+      ` : ""}
+
+      ${journal.thought ? `
+        <p style="white-space:pre-wrap">
+          ${escapeHTML(journal.thought)}
+        </p>
+      ` : ""}
+
+      <div class="actions">
+        <button
+          class="btn small"
+          data-action="edit-journal"
+          data-id="${escapeHTML(journal.id)}">
+          수정
+        </button>
+
+        <button
+          class="btn btn-danger small"
+          data-action="delete-journal"
+          data-id="${escapeHTML(journal.id)}">
+          삭제
+        </button>
+      </div>
+    </article>
+  `;
+}
+
+function renderJournals() {
+  const sorted = [...journals].sort(
+    (a, b) => b.date.localeCompare(a.date)
+  );
+
+  $("journalList").innerHTML = sorted.length
+    ? sorted.map(journalHTML).join("")
+    : emptyMessage("아직 작성한 기록이 없어요.");
+}
+
+/* HOME */
+
+function renderHome() {
+  const completed = books.filter(
+    book => book.status === "완독"
+  );
+
+  const reading = books.filter(
+    book => book.status === "읽는 중"
+  );
+
+  $("totalBooks").textContent = books.length;
+  $("completedBooks").textContent = completed.length;
+  $("readingBooks").textContent = reading.length;
+
+  $("currentBooks").innerHTML = reading.length
+    ? reading.map(book => `
+        <div class="journal-item">
+          <strong>${escapeHTML(book.title)}</strong>
+          <div class="muted">
+            ${escapeHTML(book.author || "저자 미입력")}
+          </div>
+        </div>
+      `).join("")
+    : emptyMessage("지금 읽고 있는 책이 없어요.");
+
+  const recent = [...journals]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .slice(0, 3);
+
+  $("recentJournal").innerHTML = recent.length
+    ? recent.map(journalHTML).join("")
+    : emptyMessage("첫 독서 기록을 남겨보세요.");
+}
+
+/* CALENDAR */
+
+$("prevMonth").addEventListener("click", () => {
+  calendarDate = new Date(
+    calendarDate.getFullYear(),
+    calendarDate.getMonth() - 1,
+    1
+  );
+  selectedCalendarDate = null;
+  renderCalendar();
+});
+
+$("nextMonth").addEventListener("click", () => {
+  calendarDate = new Date(
+    calendarDate.getFullYear(),
+    calendarDate.getMonth() + 1,
+    1
+  );
+  selectedCalendarDate = null;
+  renderCalendar();
+});
+
+function renderCalendar() {
+  const year = calendarDate.getFullYear();
+  const month = calendarDate.getMonth();
+
+  $("calendarTitle").textContent =
+    `${year}년 ${month + 1}월`;
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const lastDate = new Date(year, month + 1, 0).getDate();
+
+  const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
+
+  let html = weekdays.map(day =>
+    `<div class="weekday">${day}</div>`
+  ).join("");
+
+  for (let i = 0; i < firstDay; i++) {
+    html += "<div></div>";
+  }
+
+  for (let day = 1; day <= lastDate; day++) {
+    const date = localDate(new Date(year, month, day));
+    const hasRecord = journals.some(
+      journal => journal.date === date
+    );
+
+    const isToday = date === localDate();
+
+    html += `
+      <button
+        type="button"
+        class="day
+          ${hasRecord ? "has-record" : ""}
+          ${isToday ? "today" : ""}"
+        data-action="calendar-day"
+        data-date="${date}"
+        aria-label="${date} 독서 기록 보기">
+        ${day}${hasRecord ? " ✿" : ""}
+      </button>
+    `;
+  }
+
+  $("calendarGrid").innerHTML = html;
+
+  if (selectedCalendarDate) {
+    showCalendarRecords(selectedCalendarDate);
+  } else {
+    $("calendarRecords").innerHTML =
+      emptyMessage("날짜를 선택해 주세요.");
+  }
+}
+
+function showCalendarRecords(date) {
+  selectedCalendarDate = date;
+
+  const records = journals.filter(
+    journal => journal.date === date
+  );
+
+  $("calendarRecords").innerHTML = `
+    <h4>${escapeHTML(date)}</h4>
+    ${
+      records.length
+        ? records.map(journalHTML).join("")
+        : emptyMessage("이날의 독서 기록이 없어요.")
+    }
+  `;
+}
+
+/* STATISTICS */
+
+$("saveGoal").addEventListener("click", () => {
+  const value = Number($("readingGoal").value);
+
+  if (
+    !Number.isInteger(value) ||
+    value < 1 ||
+    value > 10000
+  ) {
+    alert("목표는 1~10000권으로 설정해 주세요.");
+    return;
+  }
+
+  if (!persist(books, journals, value)) return;
+
+  renderStats();
+});
+
+function renderStats() {
+  const completed = books.filter(
+    book => book.status === "완독"
+  ).length;
+
+  const totalPages = journals.reduce((sum, journal) => {
+    const pages = Number(journal.pages);
+    return sum + (validPages(pages) ? pages : 0);
+  }, 0);
+
+  $("readingGoal").value = goal;
+  $("statCompleted").textContent = completed;
+  $("statPages").textContent = totalPages.toLocaleString();
+  $("statRecords").textContent = journals.length;
+
+  const percentage = Math.round(completed / goal * 100);
+
+  $("goalText").textContent =
+    `${completed}권 / ${goal}권 · 달성률 ${percentage}%`;
+
+  $("goalProgress").style.width =
+    `${Math.min(percentage, 100)}%`;
+
+  renderGenreChart();
+  renderMonthlyChart();
+}
+
+function renderGenreChart() {
+  if (!books.length) {
+    $("genreChart").innerHTML =
+      emptyMessage("책을 등록하면 통계가 표시됩니다.");
+    return;
+  }
+
+  const counts = {};
+
+  books.forEach(book => {
+    const genre = book.genre || "기타";
+    counts[genre] = (counts[genre] || 0) + 1;
+  });
+
+  $("genreChart").innerHTML = Object.entries(counts)
+    .sort((a, b) => b[1] - a[1])
+    .map(([genre, count]) => `
+      <div class="chart-row">
+        <div class="chart-label">
+          <span>${escapeHTML(genre)}</span>
+          <span>${count}권</span>
+        </div>
+
+        <div class="chart-track">
+          <div
+            class="chart-fill"
+            style="width:${count / books.length * 100}%">
+          </div>
+        </div>
+      </div>
+    `).join("");
+}
+
+function renderMonthlyChart() {
+  const year = new Date().getFullYear();
+  const monthly = Array(12).fill(0);
+
+  journals.forEach(journal => {
+    if (!journal.date.startsWith(String(year) + "-")) return;
+
+    const month = Number(journal.date.slice(5, 7)) - 1;
+    const pages = Number(journal.pages);
+
+    if (
+      month >= 0 &&
+      month < 12 &&
+      validPages(pages)
+    ) {
+      monthly[month] += pages;
+    }
+  });
+
+  const maximum = Math.max(1, ...monthly);
+
+  $("monthlyChart").innerHTML = `
+    <p class="muted">${year}년 기준</p>
+
+    ${monthly.map((pages, index) => `
+      <div class="chart-row">
+        <div class="chart-label">
+          <span>${index + 1}월</span>
+          <span>${pages.toLocaleString()}페이지</span>
+        </div>
+
+        <div class="chart-track">
+          <div
+            class="chart-fill"
+            style="width:${pages / maximum * 100}%">
+          </div>
+        </div>
+      </div>
+    `).join("")}
+  `;
+}
+
+/* EVENTS */
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+
+  const action = button.dataset.action;
+  const id = button.dataset.id;
+
+  switch (action) {
+    case "edit-book":
+      editBook(id);
+      break;
+    case "delete-book":
+      deleteBook(id);
+      break;
+    case "edit-journal":
+      editJournal(id);
+      break;
+    case "delete-journal":
+      deleteJournal(id);
+      break;
+    case "calendar-day":
+      showCalendarRecords(button.dataset.date);
+      break;
+  }
+});
+
+document.addEventListener("change", event => {
+  const element = event.target;
+
+  if (element.dataset.action === "status") {
+    changeBookStatus(element.dataset.id, element.value);
+  }
+});
+
+/* INITIAL RENDER */
+
+function renderAll() {
+  renderHome();
+  renderBooks();
+  updateJournalBookOptions();
+  renderJournals();
+  renderCalendar();
+  renderStats();
+}
+
+renderAll();
+</script>
+
+</body>
+</html>
